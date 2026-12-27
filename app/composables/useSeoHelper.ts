@@ -12,7 +12,8 @@ interface SeoOptions {
 export function useSeoHelper(options: SeoOptions) {
   const config = useRuntimeConfig()
   const route = useRoute()
-  const siteUrl = config.public.siteUrl.replace(/\/$/, '')
+  const rawSiteUrl = config.public.siteUrl.replace(/\/$/, '')
+  const siteUrl = rawSiteUrl.replace(/^https?:\/\/ukbusinessexperts\.com$/i, 'https://www.ukbusinessexperts.com')
   const canonical = `${siteUrl}${options.path ?? route.path}`
   const ogImage = options.ogImage ? `${siteUrl}${options.ogImage}` : `${siteUrl}/img/photos/hero-london.jpg`
 
@@ -45,7 +46,7 @@ export function useSeoHelper(options: SeoOptions) {
   })
 }
 
-export function getOrganizationSchema(siteUrl = 'https://ukbusinessexperts.com') {
+export function getOrganizationSchema(siteUrl = 'https://www.ukbusinessexperts.com') {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
