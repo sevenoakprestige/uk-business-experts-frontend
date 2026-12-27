@@ -28,7 +28,7 @@ const { templateProps, extraSections } = await useAdvisoryPage('nominee-director
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://ukbusinessexperts.com/nominee-director-services' }],
+  link: [{ rel: 'canonical', href: 'https://www.ukbusinessexperts.com/nominee-director-services' }],
   script: [
     {
       type: 'application/ld+json',

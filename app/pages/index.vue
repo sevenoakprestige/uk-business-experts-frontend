@@ -8,7 +8,7 @@ const fallbackDescription =
   'Establish your company in 11 international jurisdictions, prepare for business banking, and manage your accounting, tax and compliance — all through one dedicated business partner.'
 const fallbackOgDescription =
   'Establish your company in 11 international jurisdictions, prepare for business banking, and manage your accounting, tax and compliance.'
-const fallbackCanonical = 'https://ukbusinessexperts.com/'
+const fallbackCanonical = 'https://www.ukbusinessexperts.com/'
 
 const seoTitle = computed(() => homePage.value?.seo?.title || homePage.value?.title || fallbackTitle)
 const seoDescription = computed(() => homePage.value?.seo?.description || homePage.value?.subtitle || fallbackDescription)
@@ -35,7 +35,9 @@ useHead({
         '@type': 'ProfessionalService',
         name: SITE_SETTINGS.value.companyName,
         legalName: SITE_SETTINGS.value.legalName,
-        url: 'https://ukbusinessexperts.com/',
+        url: 'https://www.ukbusinessexperts.com/',
+        logo: 'https://www.ukbusinessexperts.com/favicon.svg',
+        image: 'https://www.ukbusinessexperts.com/img/photos/hero-london.jpg',
         email: SITE_SETTINGS.value.email,
         telephone: SITE_SETTINGS.value.telephone,
         address: {

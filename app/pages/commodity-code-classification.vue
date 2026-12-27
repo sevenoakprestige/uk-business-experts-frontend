@@ -215,7 +215,7 @@ const { templateProps, extraSections } = await useAdvisoryPage('commodity-code-c
 const calcRates = computed<Record<string, any>>(() => extraSections.value?.calculatorRates ?? {})
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://ukbusinessexperts.com/commodity-code-classification' }],
+  link: [{ rel: 'canonical', href: 'https://www.ukbusinessexperts.com/commodity-code-classification' }],
   script: [
     {
       type: 'application/ld+json',
