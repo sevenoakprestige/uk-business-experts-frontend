@@ -74,6 +74,9 @@ bun run preview
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
+
+
+
 ## Admin Panel 
 
 URL: http://127.0.0.1:8000/admin (or http://localhost:8000/admin/login)
