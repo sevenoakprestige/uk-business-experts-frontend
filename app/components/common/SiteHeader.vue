@@ -504,15 +504,6 @@ onMounted(() => {
                 <em class="not-italic text-sm font-bold text-ultramarine tabular-nums">£399</em>
               </NuxtLink>
             </li>
-            <li>
-              <NuxtLink to="/company-formation#uk-packages" class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-line/80 hover:border-ultramarine hover:shadow-sm transition-all" @click="openMenu = null">
-                <span>
-                  <b class="block text-sm font-semibold text-midnight">Executive</b>
-                  <small class="text-xs text-black">Adviser call, VAT, EORI &amp; CS01 prep</small>
-                </span>
-                <em class="not-italic text-sm font-bold text-ultramarine tabular-nums">£699</em>
-              </NuxtLink>
-            </li>
           </ul>
         </div>
         <div>
@@ -924,7 +915,7 @@ onMounted(() => {
         <div v-if="mobileSection === 'formation'" class="p-4 space-y-4 bg-white border-t border-line">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-wider text-ultramarine mb-2">UK Limited Company</p>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2">
               <NuxtLink to="/company-formation#uk-packages" class="rounded-lg border border-line p-2.5 flex flex-col justify-between text-xs hover:border-ultramarine" @click="closeAll">
                 <span class="font-semibold text-midnight">Launch</span>
                 <span class="font-bold text-ultramarine mt-0.5">£299</span>
@@ -932,10 +923,6 @@ onMounted(() => {
               <NuxtLink to="/company-formation#uk-packages" class="rounded-lg border border-line p-2.5 flex flex-col justify-between text-xs hover:border-ultramarine" @click="closeAll">
                 <span class="font-semibold text-midnight">Complete</span>
                 <span class="font-bold text-ultramarine mt-0.5">£399</span>
-              </NuxtLink>
-              <NuxtLink to="/company-formation#uk-packages" class="rounded-lg border border-line p-2.5 flex flex-col justify-between text-xs hover:border-ultramarine" @click="closeAll">
-                <span class="font-semibold text-midnight">Executive</span>
-                <span class="font-bold text-ultramarine mt-0.5">£699</span>
               </NuxtLink>
             </div>
           </div>
