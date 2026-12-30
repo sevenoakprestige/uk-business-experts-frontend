@@ -100,7 +100,7 @@ const residentBenefits = [
 
 const packages = computed(() => {
   const apiPlans = page.value.plans
-  if (Array.isArray(apiPlans) && apiPlans.length) {
+  if (Array.isArray(apiPlans)) {
     return apiPlans.map((p: any, idx: number) => ({
       id: p.id || p.name?.toLowerCase().replace(/\s+/g, '-') || `plan-${idx}`,
       name: p.name,
@@ -254,7 +254,7 @@ const faqs = computed(() => {
     </section>
 
     <!-- 3 Packages -->
-    <section id="resident-packages" class="section-spacious bg-white border-b border-line">
+    <section v-if="packages.length > 0" id="resident-packages" class="section-spacious bg-white border-b border-line">
       <div class="container-site">
         <div class="max-w-2xl mx-auto text-center mb-12">
           <h2 class="font-display text-3xl sm:text-4xl font-normal text-midnight">

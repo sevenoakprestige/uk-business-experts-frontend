@@ -123,5 +123,5 @@ const { templateProps } = await useFormationPage('london-office-address', {
 </script>
 
 <template>
-  <FormationSubpageTemplate v-bind="templateProps" />
+  <FormationSubpageTemplate v-bind="templateProps" :plans="[]" />
 </template>

@@ -171,7 +171,7 @@ useHead({
     <slot name="interactive" />
 
     <!-- 4. 3-Tier Transparent Pricing / Scope -->
-    <section id="plans" class="section-spacious bg-surface border-b border-line">
+    <section v-if="plans.length > 0" id="plans" class="section-spacious bg-surface border-b border-line">
       <div class="container-site">
         <div class="max-w-2xl mb-12">
           <p v-if="plansEyebrow" class="text-xs font-bold uppercase tracking-[0.14em] text-ultramarine mb-2">

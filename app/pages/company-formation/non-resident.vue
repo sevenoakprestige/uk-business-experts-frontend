@@ -85,7 +85,7 @@ const fallbackPackages = [
 
 const packages = computed(() => {
   const apiPlans = page.value.plans
-  if (Array.isArray(apiPlans) && apiPlans.length) {
+  if (Array.isArray(apiPlans)) {
     return apiPlans.map((p: any, idx: number) => ({
       id: p.id || p.name?.toLowerCase().replace(/\s+/g, '-') || `plan-${idx}`,
       name: p.name,
@@ -215,7 +215,7 @@ const faqs = computed(() => {
     </section>
 
     <!-- Packages -->
-    <section id="non-resident-packages" class="section-spacious bg-canvas-depth border-b border-line">
+    <section v-if="packages.length > 0" id="non-resident-packages" class="section-spacious bg-canvas-depth border-b border-line">
       <CommonPortalLineArt variant="light" position="right" />
       <div class="relative container-site">
         <div class="max-w-2xl mx-auto text-center mb-12">

@@ -196,7 +196,7 @@ useHead({
     </section>
 
     <!-- 4. Packages / Pricing -->
-    <section id="plans" class="section-spacious bg-canvas-depth">
+    <section v-if="plans.length > 0" id="plans" class="section-spacious bg-canvas-depth">
       <div class="container-site">
         <div class="max-w-2xl mb-12">
           <h2 class="font-display text-3xl sm:text-4xl font-normal text-midnight">
