@@ -26,7 +26,7 @@ export async function useSiteBootstrap() {
     data.value?.navigationServices?.length ? data.value.navigationServices : FALLBACK_SERVICES
   )
   const formationSubpages = computed(() => data.value?.navigationFormationSubpages ?? [])
-  const headerQuickInfos = computed(() => data.value?.headerQuickInfos ?? {})
+  const headerQuickInfos = computed<Record<string, any>>(() => data.value?.headerQuickInfos ?? {})
   const redirects = computed(() => data.value?.redirects ?? [])
 
   return {
