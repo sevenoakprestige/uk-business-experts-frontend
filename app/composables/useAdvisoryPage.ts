@@ -1,5 +1,7 @@
 export interface AdvisoryPageFallback {
   eyebrow?: string
+  title?: string
+  shortDesc?: string
   heroTitle: string
   heroSubtitle: string
   pillarsEyebrow?: string
@@ -37,13 +39,9 @@ export interface AdvisoryPageFallback {
  */
 export async function useAdvisoryPage(slug: string, fallback: AdvisoryPageFallback) {
   const api = useApi()
-  const { data } = await useAsyncData(`advisory-${slug}`, () => api.getAdvisoryBySlug(slug, fallback))
+  const asyncData = useAsyncData(`advisory-${slug}`, () => api.getAdvisoryBySlug(slug, fallback))
 
-  if (!data.value) {
-    throw createError({ statusCode: 404, statusMessage: 'Service not found' })
-  }
-
-  const service = computed(() => data.value ?? fallback)
+  const service = computed(() => asyncData.data.value ?? fallback)
 
   const seoTitle = computed(() => service.value.seoTitle || service.value.heroTitle || fallback.seoTitle)
   const seoDescription = computed(
@@ -56,6 +54,12 @@ export async function useAdvisoryPage(slug: string, fallback: AdvisoryPageFallba
     ogTitle: seoTitle,
     ogDescription: seoDescription
   })
+
+  await asyncData
+
+  if (!asyncData.data.value) {
+    throw createError({ statusCode: 404, statusMessage: 'Service not found' })
+  }
 
   const templateProps = computed(() => {
     const s = service.value
@@ -72,7 +76,7 @@ export async function useAdvisoryPage(slug: string, fallback: AdvisoryPageFallba
       bandBullets: Array.isArray(s.bandBullets) && s.bandBullets.length ? s.bandBullets : fallback.bandBullets,
       plansEyebrow: s.plansEyebrow || fallback.plansEyebrow,
       plansHeading: s.plansHeading || fallback.plansHeading,
-      plans: Array.isArray(s.plans) && s.plans.length ? s.plans : fallback.plans,
+      plans: Array.isArray(s.plans) ? s.plans : fallback.plans,
       stepsEyebrow: s.stepsEyebrow || fallback.stepsEyebrow,
       stepsHeading: s.stepsHeading || fallback.stepsHeading,
       steps: Array.isArray(s.steps) && s.steps.length ? s.steps : fallback.steps,

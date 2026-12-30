@@ -35,13 +35,9 @@ export interface FormationPageFallback {
  */
 export async function useFormationPage(slug: string, fallback: FormationPageFallback) {
   const api = useApi()
-  const { data } = await useAsyncData(`formation-${slug}`, () => api.getFormationSubpage(slug, fallback))
+  const asyncData = useAsyncData(`formation-${slug}`, () => api.getFormationSubpage(slug, fallback))
 
-  if (!data.value) {
-    throw createError({ statusCode: 404, statusMessage: 'Formation page not found' })
-  }
-
-  const page = computed(() => data.value ?? fallback)
+  const page = computed(() => asyncData.data.value ?? fallback)
 
   const seoTitle = computed(() => page.value.seoTitle || page.value.title || fallback.seoTitle)
   const seoDescription = computed(
@@ -54,6 +50,12 @@ export async function useFormationPage(slug: string, fallback: FormationPageFall
     ogTitle: seoTitle,
     ogDescription: seoDescription
   })
+
+  await asyncData
+
+  if (!asyncData.data.value) {
+    throw createError({ statusCode: 404, statusMessage: 'Formation page not found' })
+  }
 
   const templateProps = computed(() => {
     const s = page.value
@@ -72,7 +74,7 @@ export async function useFormationPage(slug: string, fallback: FormationPageFall
       deliverables: Array.isArray(s.deliverables) && s.deliverables.length ? s.deliverables : fallback.deliverables,
       plansHeading: fallback.plansHeading,
       plansSubtitle: fallback.plansSubtitle,
-      plans: Array.isArray(s.plans) && s.plans.length ? s.plans : fallback.plans,
+      plans: Array.isArray(s.plans) ? s.plans : fallback.plans,
       faqsHeading: fallback.faqsHeading,
       faqs: Array.isArray(s.faqs) && s.faqs.length ? s.faqs : fallback.faqs
     }
